@@ -27,7 +27,7 @@ function Birds({ extra = false }: { extra?: boolean }) {
         <motion.span
           key={n}
           className={`bird b${n + 1}`}
-          animate={{ x: [0, 150, 310], y: [0, n % 2 ? 15 : -10, 0] }}
+          animate={{ x: [0, 150, 310], y: [0, n % 2 ? 15 : -10, 0], opacity: [0, 1, 0] }}
           transition={{ duration: 10 + n * 2.2, repeat: Infinity, ease: "linear", delay: n * 1.7 }}
         />
       ))}
