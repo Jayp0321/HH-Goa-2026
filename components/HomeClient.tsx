@@ -21,16 +21,29 @@ function Palm({ flip = false, small = false }: { flip?: boolean; small?: boolean
 
 function Birds({ extra = false }: { extra?: boolean }) {
   const count = extra ? 6 : 4;
+  
+  const birdPatterns = [
+    { y: [0, 25, -15, 10, 0], duration: 22 },
+    { y: [0, -20, 18, -8, 0], duration: 24 },
+    { y: [0, 15, -22, 12, 0], duration: 23 },
+    { y: [0, -18, 20, -10, 0], duration: 25 },
+    { y: [0, 22, -12, 8, 0], duration: 21 },
+    { y: [0, -15, 25, -5, 0], duration: 26 },
+  ];
+
   return (
     <div className={`flying-birds ${extra ? "birds-wide" : ""}`} aria-hidden>
-      {Array.from({ length: count }).map((_, n) => (
-        <motion.span
-          key={n}
-          className={`bird b${n + 1}`}
-          animate={{ x: [-400, 200, 800], y: [0, n % 2 ? 15 : -10, 0], opacity: [0, 1, 0] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "linear", delay: 0 }}
-        />
-      ))}
+      {Array.from({ length: count }).map((_, n) => {
+        const pattern = birdPatterns[n % birdPatterns.length];
+        return (
+          <motion.span
+            key={n}
+            className={`bird b${n + 1}`}
+            animate={{ x: [-400, -100, 300, 650, 800], y: pattern.y, opacity: [0, 1, 1, 1, 0] }}
+            transition={{ duration: pattern.duration, repeat: Infinity, ease: "linear", delay: 0 }}
+          />
+        );
+      })}
     </div>
   );
 }
