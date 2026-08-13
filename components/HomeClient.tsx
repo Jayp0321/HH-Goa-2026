@@ -27,10 +27,66 @@ function Birds({ extra = false }: { extra?: boolean }) {
         <motion.span
           key={n}
           className={`bird b${n + 1}`}
-          animate={{ x: [0, 150, 310], y: [0, n % 2 ? 15 : -10, 0], opacity: [0, 1, 0] }}
-          transition={{ duration: 10 + n * 2.2, repeat: Infinity, ease: "linear", delay: n * 1.7 }}
+          animate={{ x: [-400, 200, 800], y: [0, n % 2 ? 15 : -10, 0], opacity: [0, 1, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: "linear", delay: 0 }}
         />
       ))}
+    </div>
+  );
+}
+
+function Clouds({ extra = false }: { extra?: boolean }) {
+  const clouds = [
+    { opacity: 0.35, size: 1.2, duration: 22, top: 15 },
+    { opacity: 0.65, size: 0.8, duration: 26, top: 45 },
+    { opacity: 0.45, size: 1.0, duration: 24, top: 70 },
+    { opacity: 0.75, size: 0.9, duration: 25, top: 35 },
+    { opacity: 0.4, size: 1.1, duration: 23, top: 55 },
+    { opacity: 0.7, size: 0.7, duration: 27, top: 20 },
+  ];
+
+  const displayClouds = extra ? clouds : clouds.slice(0, 3);
+
+  return (
+    <div className="flying-clouds" aria-hidden>
+      {displayClouds.map((cloud, n) => (
+        <motion.div
+          key={n}
+          className="cloud"
+          style={{ opacity: cloud.opacity, top: `${cloud.top}px` }}
+          animate={{ x: [-500, 1200] }}
+          transition={{ duration: cloud.duration, repeat: Infinity, ease: "linear" }}
+        >
+          <svg viewBox="0 0 100 40" width={100 * cloud.size} height={40 * cloud.size} fill="currentColor">
+            <path d="M15 20C15 12 20 8 27 8C30 2 38 0 45 0C58 0 68 8 70 20C78 22 85 28 85 38C85 38 85 40 80 40H20C15 40 15 38 15 38Z" />
+          </svg>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+function HeroTopClouds() {
+  return (
+    <div className="hero-top-clouds" aria-hidden>
+      <motion.div
+        className="hero-cloud"
+        animate={{ x: [-600, 1400] }}
+        transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+      >
+        <svg viewBox="0 0 100 40" width={140} height={56} fill="currentColor">
+          <path d="M15 20C15 12 20 8 27 8C30 2 38 0 45 0C58 0 68 8 70 20C78 22 85 28 85 38C85 38 85 40 80 40H20C15 40 15 38 15 38Z" />
+        </svg>
+      </motion.div>
+      <motion.div
+        className="hero-cloud"
+        animate={{ x: [-600, 1400] }}
+        transition={{ duration: 32, repeat: Infinity, ease: "linear", delay: 5 }}
+      >
+        <svg viewBox="0 0 100 40" width={120} height={48} fill="currentColor">
+          <path d="M15 20C15 12 20 8 27 8C30 2 38 0 45 0C58 0 68 8 70 20C78 22 85 28 85 38C85 38 85 40 80 40H20C15 40 15 38 15 38Z" />
+        </svg>
+      </motion.div>
     </div>
   );
 }
@@ -61,6 +117,7 @@ export default function HomeClient() {
   return (
     <main className="home-page">
       <Birds extra />
+      <Clouds extra />
       <header className="home-nav">
         <Link href="/" className="home-logo">HH / GOA <b>26</b></Link>
         <div className="home-date">GOA · INDIA · 28—31 OCT 2026</div>
@@ -68,6 +125,7 @@ export default function HomeClient() {
       </header>
 
       <section className="home-hero">
+        <HeroTopClouds />
         <Palm />
         <Palm flip />
         <div className="hero-grid-lines" aria-hidden />
@@ -86,6 +144,7 @@ export default function HomeClient() {
 
         <motion.div className="hero-preview" initial={reduced ? false : { opacity: 0, scale: .94, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: -1 }} transition={{ duration: .8, delay: .1 }}>
           <Birds />
+          <Clouds />
           <div className="preview-top"><b>HH / GOA <i>26</i></b><span>BUILD_SIGNAL</span></div>
           <div className="preview-image">
             <div className="preview-sun" />
@@ -127,6 +186,7 @@ export default function HomeClient() {
 
       <section className="enter-section">
         <Birds extra />
+        <Clouds extra />
         <Palm /><Palm flip />
         <div className="enter-copy">
           <span>READY WHEN YOU ARE</span>
