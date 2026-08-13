@@ -26,7 +26,9 @@ const draw=useCallback(()=>{if(canvas.current)renderFrame({canvas:canvas.current
 useEffect(()=>{draw()},[draw]);
 
 const download=()=>{if(!canvas.current||!imgs.length)return;const a=document.createElement("a");a.download=`HH-Goa-2026-${signal.id}.png`;a.href=canvas.current.toDataURL("image/png");a.click()};
-const share=()=>window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I built my Hacker House Goa 2026 signal — ${signal.id} #FrameInGoa`)}`,"_blank","noopener,noreferrer");
+const share=()=>window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Built somewhere between the palms, the sea and a little Goa chaos. 🌴⚡
+My Hacker House Goa 2026 signal is ready. — ${signal.id} Drop the photo. Move the frame. Ship the signal.
+#FrameInGoa #HackerHouse`)}`,"_blank","noopener,noreferrer");
 const reset=()=>{setX(0);setY(0);setZoom(1);setStyle("SUN")};
 
 const pointerDown=(e:React.PointerEvent<HTMLDivElement>)=>{if(mode==="team"||!imgs[0])return;e.currentTarget.setPointerCapture(e.pointerId);const r=e.currentTarget.getBoundingClientRect();const sx=1080/r.width;setDrag({x:e.clientX-x/sx,y:e.clientY-y/sx})};

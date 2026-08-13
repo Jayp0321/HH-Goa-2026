@@ -67,7 +67,7 @@ function Clouds({ extra = false }: { extra?: boolean }) {
           key={n}
           className="cloud"
           style={{ opacity: cloud.opacity, top: `${cloud.top}px` }}
-          animate={{ x: [-500, 1200] }}
+          animate={{ x: [-500, 1500], opacity: [0, cloud.opacity, cloud.opacity, 0] }}
           transition={{ duration: cloud.duration, repeat: Infinity, ease: "linear" }}
         >
           <svg viewBox="0 0 100 40" width={100 * cloud.size} height={40 * cloud.size} fill="currentColor">
